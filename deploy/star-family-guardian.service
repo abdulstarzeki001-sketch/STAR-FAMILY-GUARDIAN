@@ -1,0 +1,22 @@
+[Unit]
+Description=STAR FAMILY GUARDIAN private family safety dashboard
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=guardian
+Group=guardian
+WorkingDirectory=/opt/star-family-guardian
+EnvironmentFile=/opt/star-family-guardian/.env
+ExecStart=/usr/bin/node /opt/star-family-guardian/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/star-family-guardian/data
+
+[Install]
+WantedBy=multi-user.target
