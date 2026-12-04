@@ -1,0 +1,11 @@
+services:
+  guardian:
+    build: .
+    container_name: star-family-guardian
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:3080:3080"
+    volumes:
+      - ./data:/app/data
