@@ -1,0 +1,12 @@
+{
+  "name": "star-family-guardian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Family digital safety dashboard with optional DNS telemetry integration.",
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "setup": "node scripts/create-secret.js",
+    "start": "node server.js"
+  }
+}
